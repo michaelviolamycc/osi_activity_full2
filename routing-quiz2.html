@@ -1,0 +1,860 @@
+CompTIA Network + Routing Quz for GitHub:
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CompTIA Network+ (N10-009) — Routing Protocols Quiz</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --primary: #0056b3;
+      --primary-hover: #004085;
+      --accent: #e60000;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --correct-bg: #dcfce7;
+      --correct-border: #16a34a;
+      --correct-text: #14532d;
+      --wrong-bg: #fee2e2;
+      --wrong-border: #dc2626;
+      --wrong-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 60px;
+    }
+
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: var(--card);
+      border-top: 5px solid var(--accent);
+      border-radius: 10px;
+      padding: 22px 26px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+      margin-bottom: 20px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #eff6ff;
+      color: var(--primary);
+      font-weight: 700;
+      font-size: 0.78rem;
+      padding: 4px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    h1 {
+      font-size: 1.45rem;
+      color: #0f172a;
+      margin-bottom: 6px;
+    }
+
+    .subtitle {
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-top: 16px;
+    }
+
+    .progress-stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .progress-bar {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--primary);
+      transition: width 0.3s ease;
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: 10px;
+      padding: 26px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+
+    .question-header {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--primary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      margin-bottom: 8px;
+    }
+
+    .question-text {
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: #0f172a;
+      margin-bottom: 20px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: flex-start;
+      text-align: left;
+      width: 100%;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 8px;
+      padding: 14px 16px;
+      font-size: 0.98rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: #334155;
+      font-weight: 700;
+      font-size: 0.88rem;
+      margin-right: 12px;
+      flex-shrink: 0;
+    }
+
+    .option-btn.correct {
+      background: var(--correct-bg);
+      border-color: var(--correct-border);
+      color: var(--correct-text);
+      font-weight: 600;
+    }
+
+    .option-btn.correct .option-letter {
+      background: var(--correct-border);
+      color: #ffffff;
+    }
+
+    .option-btn.incorrect {
+      background: var(--wrong-bg);
+      border-color: var(--wrong-border);
+      color: var(--wrong-text);
+    }
+
+    .option-btn.incorrect .option-letter {
+      background: var(--wrong-border);
+      color: #ffffff;
+    }
+
+    .feedback-box {
+      margin-top: 20px;
+      padding: 16px 18px;
+      border-radius: 8px;
+      border-left: 5px solid var(--primary);
+      background: #f1f5f9;
+      display: none;
+    }
+
+    .feedback-box.show {
+      display: block;
+    }
+
+    .feedback-box.correct {
+      background: #f0fdf4;
+      border-left-color: var(--correct-border);
+    }
+
+    .feedback-box.incorrect {
+      background: #fef2f2;
+      border-left-color: var(--wrong-border);
+    }
+
+    .feedback-title {
+      font-weight: 700;
+      font-size: 1rem;
+      margin-bottom: 4px;
+    }
+
+    .feedback-box.correct .feedback-title {
+      color: var(--correct-text);
+    }
+
+    .feedback-box.incorrect .feedback-title {
+      color: var(--wrong-text);
+    }
+
+    .feedback-text {
+      font-size: 0.94rem;
+      color: #334155;
+    }
+
+    .actions {
+      margin-top: 22px;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .btn {
+      background: var(--primary);
+      color: #ffffff;
+      border: none;
+      border-radius: 8px;
+      padding: 12px 22px;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+
+    .btn:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #1e293b;
+    }
+
+    .btn-secondary:hover {
+      background: #cbd5e1;
+    }
+
+    /* Summary Screen */
+    .summary-screen {
+      display: none;
+    }
+
+    .score-banner {
+      text-align: center;
+      padding: 24px 16px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 22px;
+    }
+
+    .score-circle {
+      font-size: 2.8rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+      margin: 8px 0;
+    }
+
+    .score-sub {
+      font-size: 1rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .readiness-pill {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .readiness-pass {
+      background: var(--correct-bg);
+      color: var(--correct-text);
+    }
+
+    .readiness-study {
+      background: #fef3c7;
+      color: #92400e;
+    }
+
+    .summary-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .filter-group {
+      display: flex;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 7px 14px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #f8fafc;
+      font-size: 0.86rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active {
+      background: var(--primary);
+      color: #ffffff;
+      border-color: var(--primary);
+    }
+
+    .review-item {
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 16px;
+      margin-bottom: 12px;
+      background: #f8fafc;
+    }
+
+    .review-item.missed {
+      border-left: 4px solid var(--wrong-border);
+      background: #fffafa;
+    }
+
+    .review-item.passed {
+      border-left: 4px solid var(--correct-border);
+    }
+
+    .review-q {
+      font-weight: 600;
+      margin-bottom: 8px;
+      color: #0f172a;
+    }
+
+    .review-meta {
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+    }
+
+    .review-exp {
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="badge">CompTIA Network+ (N10-009)</span>
+      <h1>Routing Protocols Practice Quiz</h1>
+      <p class="subtitle">Choose the best answer for each question. Questions are randomized each attempt.</p>
+      <div class="progress-wrap" id="progress-wrap">
+        <div class="progress-stats">
+          <span id="progress-label">Question 1 of 30</span>
+          <span id="live-score">Score: 0 / 0</span>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Quiz View -->
+    <main class="card" id="quiz-card">
+      <div class="question-header" id="question-number">Question 1</div>
+      <div class="question-text" id="question-text">Loading question...</div>
+      <div class="options-list" id="options-list"></div>
+
+      <div class="feedback-box" id="feedback-box">
+        <div class="feedback-title" id="feedback-title"></div>
+        <div class="feedback-text" id="feedback-text"></div>
+      </div>
+
+      <div class="actions">
+        <button class="btn" id="next-btn" style="display: none;">Next Question →</button>
+      </div>
+    </main>
+
+    <!-- Summary View -->
+    <section class="card summary-screen" id="summary-screen">
+      <div class="score-banner">
+        <div style="font-weight: 700; color: var(--muted); text-transform: uppercase; font-size: 0.85rem;">Final Quiz Score</div>
+        <div class="score-circle" id="final-percent">0%</div>
+        <div class="score-sub" id="final-fraction">You answered 0 out of 30 questions correctly.</div>
+        <div class="readiness-pill" id="readiness-pill"></div>
+      </div>
+
+      <div class="summary-controls">
+        <div class="filter-group">
+          <button class="filter-btn active" id="filter-all">All Questions (30)</button>
+          <button class="filter-btn" id="filter-missed">Missed Only (0)</button>
+        </div>
+        <button class="btn" id="retake-btn">↻ Retake Quiz (Shuffle)</button>
+      </div>
+
+      <div id="review-list"></div>
+    </section>
+  </div>
+
+  <script>
+    const quizBank = [
+      {
+        q: "What is the primary purpose of a routing protocol?",
+        options: [
+          "Encrypt network traffic",
+          "Determine the best path for data to travel between networks",
+          "Assign IP addresses to hosts",
+          "Translate domain names into IP addresses"
+        ],
+        answer: 1,
+        explanation: "Routing protocols dynamically discover remote networks, maintain routing tables, and calculate the best path for packets to travel across interconnected networks."
+      },
+      {
+        q: "Which routing protocol is classified as a distance-vector protocol?",
+        options: ["OSPF", "BGP", "RIP", "IS-IS"],
+        answer: 2,
+        explanation: "RIP (Routing Information Protocol) is a classic distance-vector protocol that shares its routing table with directly connected neighbors based on hop count."
+      },
+      {
+        q: "What metric does RIP primarily use to determine the best route?",
+        options: ["Bandwidth", "Delay", "Hop count", "Cost"],
+        answer: 2,
+        explanation: "RIP uses hop count (the number of routers a packet must pass through) as its sole routing metric, preferring the path with the fewest hops."
+      },
+      {
+        q: "What is the maximum hop count supported by RIP?",
+        options: ["10", "15", "16", "255"],
+        answer: 1,
+        explanation: "RIP supports a maximum of 15 hops. Any destination requiring 16 hops is considered unreachable, which limits RIP to small networks."
+      },
+      {
+        q: "Which routing protocol is classified as a link-state protocol?",
+        options: ["RIP", "EIGRP", "OSPF", "BGP"],
+        answer: 2,
+        explanation: "OSPF (Open Shortest Path First) is a link-state routing protocol that builds a complete topology map of the network area using Link-State Advertisements (LSAs)."
+      },
+      {
+        q: "Which algorithm does OSPF use to calculate the shortest path?",
+        options: ["Bellman-Ford", "Dijkstra's SPF Algorithm", "AES", "RSA"],
+        answer: 1,
+        explanation: "OSPF runs Dijkstra's Shortest Path First (SPF) algorithm against its link-state database to compute a loop-free shortest-path tree."
+      },
+      {
+        q: "What does OSPF stand for?",
+        options: [
+          "Open Shortest Path First",
+          "Open System Path Framework",
+          "Optimized Shortest Path Forwarding",
+          "Open Secure Path Framework"
+        ],
+        answer: 0,
+        explanation: "OSPF stands for Open Shortest Path First, an open-standard interior gateway protocol widely used in enterprise networks."
+      },
+      {
+        q: "Which routing protocol is commonly used between autonomous systems on the Internet?",
+        options: ["RIP", "OSPF", "BGP", "EIGRP"],
+        answer: 2,
+        explanation: "BGP (Border Gateway Protocol) is the Exterior Gateway Protocol (EGP) that routes traffic between different Autonomous Systems across the global Internet."
+      },
+      {
+        q: "What does BGP stand for?",
+        options: [
+          "Border Gateway Protocol",
+          "Backbone Gateway Protocol",
+          "Broadcast Gateway Process",
+          "Boundary Graph Protocol"
+        ],
+        answer: 0,
+        explanation: "BGP stands for Border Gateway Protocol, designed to exchange routing and reachability information among autonomous systems."
+      },
+      {
+        q: "Which routing protocol is considered a path-vector protocol?",
+        options: ["RIP", "OSPF", "EIGRP", "BGP"],
+        answer: 3,
+        explanation: "BGP is a path-vector protocol because it maintains the path information (the sequence of ASNs) that gets updated dynamically as routes traverse autonomous systems."
+      },
+      {
+        q: "What is an autonomous system (AS)?",
+        options: [
+          "A network device that routes packets",
+          "A collection of networks under a single administrative control",
+          "A VLAN configuration",
+          "A wireless security framework"
+        ],
+        answer: 1,
+        explanation: "An Autonomous System (AS) is a group of IP networks and routers managed by a single organization or service provider with a unified routing policy."
+      },
+      {
+        q: "Which value uniquely identifies an autonomous system?",
+        options: ["VLAN ID", "MAC Address", "ASN (Autonomous System Number)", "Route Metric"],
+        answer: 2,
+        explanation: "An Autonomous System Number (ASN) is a globally unique identifier assigned to an AS for use in BGP routing."
+      },
+      {
+        q: "What is the administrative distance of a directly connected route on most routers?",
+        options: ["0", "1", "90", "110"],
+        answer: 0,
+        explanation: "Directly connected interfaces have an Administrative Distance (AD) of 0, making them the most trusted route source on a router."
+      },
+      {
+        q: "What is the administrative distance of a static route by default on most Cisco devices?",
+        options: ["0", "1", "90", "120"],
+        answer: 1,
+        explanation: "By default, a static route has an Administrative Distance of 1, making it more trusted than any dynamic routing protocol (such as EIGRP at 90, OSPF at 110, or RIP at 120)."
+      },
+      {
+        q: "What is a static route?",
+        options: [
+          "A route learned dynamically from neighbors",
+          "A route manually configured by an administrator",
+          "A route learned from DHCP",
+          "A route created by NAT"
+        ],
+        answer: 1,
+        explanation: "A static route is manually entered into the router's configuration by a network administrator and does not change unless manually updated."
+      },
+      {
+        q: "What is one advantage of dynamic routing over static routing?",
+        options: [
+          "No CPU utilization",
+          "Automatic adaptation to network changes",
+          "Increased security by default",
+          "Elimination of routing tables"
+        ],
+        answer: 1,
+        explanation: "Dynamic routing protocols automatically detect link failures or topology changes and recalculate alternate paths without manual administrator intervention."
+      },
+      {
+        q: "What type of routing protocol advertises the entire routing table at regular intervals?",
+        options: ["Link-state", "Path-vector", "Distance-vector", "Hybrid switching"],
+        answer: 2,
+        explanation: "Traditional distance-vector protocols (like RIP) periodically broadcast their entire routing table to directly connected neighbors (e.g., every 30 seconds)."
+      },
+      {
+        q: "Which routing protocol converges faster in large enterprise environments?",
+        options: ["RIP", "OSPF", "Static Routing", "None of the above"],
+        answer: 1,
+        explanation: "OSPF converges much faster than RIP because routers immediately flood Link-State Advertisements (LSAs) upon a topology change rather than waiting for periodic timers."
+      },
+      {
+        q: "What is route convergence?",
+        options: [
+          "The process of encrypting routing updates",
+          "The time required for routers to agree on network topology changes",
+          "The process of assigning IP addresses",
+          "The synchronization of DNS records"
+        ],
+        answer: 1,
+        explanation: "Convergence occurs when all routers in a network have updated their routing tables and share a consistent, accurate view of the current network topology."
+      },
+      {
+        q: "Which routing protocol organizes networks into areas to improve scalability?",
+        options: ["RIP", "BGP", "OSPF", "RARP"],
+        answer: 2,
+        explanation: "OSPF uses a hierarchical area design to contain link-state database sizes and SPF calculations, allowing large networks to scale efficiently."
+      },
+      {
+        q: "What is the backbone area in OSPF called?",
+        options: ["Area 1", "Area 51", "Area 0", "Area 255"],
+        answer: 2,
+        explanation: "Area 0 is the OSPF backbone area. All other OSPF areas must connect directly (or via a virtual link) to Area 0 to exchange inter-area routing information."
+      },
+      {
+        q: "What is a routing metric?",
+        options: [
+          "A security key used by routers",
+          "A value used to determine the best route",
+          "A VLAN identifier",
+          "A DNS record type"
+        ],
+        answer: 1,
+        explanation: "A routing metric is a quantitative value (such as hop count, cost, bandwidth, or delay) that a routing protocol uses to compare paths and pick the best route."
+      },
+      {
+        q: "Which metric is generally preferred by routing protocols?",
+        options: ["Highest cost", "Lowest cost", "Highest hop count", "Highest latency"],
+        answer: 1,
+        explanation: "Routing protocols always prefer the path with the lowest metric (lowest cost, lowest hop count, or lowest delay) to reach a destination."
+      },
+      {
+        q: "What is route poisoning used for?",
+        options: [
+          "Improving route performance",
+          "Preventing routing loops by advertising an unreachable route",
+          "Encrypting route updates",
+          "Creating backup routes"
+        ],
+        answer: 1,
+        explanation: "Route poisoning prevents routing loops by immediately advertising a failed route with an infinite metric (e.g., 16 hops in RIP) so neighbors mark it unreachable."
+      },
+      {
+        q: "What is split horizon designed to prevent?",
+        options: ["IP conflicts", "Routing loops", "Packet fragmentation", "Broadcast storms"],
+        answer: 1,
+        explanation: "Split horizon prevents routing loops by prohibiting a router from advertising a route back out the same interface through which it learned that route."
+      },
+      {
+        q: "What is the purpose of a default route?",
+        options: [
+          "To route traffic destined for unknown networks",
+          "To assign IP addresses automatically",
+          "To prevent routing loops",
+          "To replace DNS"
+        ],
+        answer: 0,
+        explanation: "A default route (Gateway of Last Resort) tells a router where to forward packets when the destination IP address does not match any specific route in the routing table."
+      },
+      {
+        q: "Which notation is commonly used to represent a default route in IPv4?",
+        options: ["127.0.0.1/8", "255.255.255.255/32", "0.0.0.0/0", "169.254.0.0/16"],
+        answer: 2,
+        explanation: "0.0.0.0/0 (subnet mask 0.0.0.0) matches every possible IPv4 destination address with the shortest prefix length, serving as the IPv4 default route."
+      },
+      {
+        q: "Which protocol exchanges routing information using TCP port 179?",
+        options: ["RIP", "OSPF", "BGP", "DHCP"],
+        answer: 2,
+        explanation: "BGP establishes neighbor peering sessions and exchanges routing updates reliably over TCP port 179."
+      },
+      {
+        q: "Which protocol sends updates using UDP port 520?",
+        options: ["OSPF", "BGP", "RIP", "DNS"],
+        answer: 2,
+        explanation: "RIP uses UDP port 520 to send and receive routing table updates."
+      },
+      {
+        q: "Which routing protocol is most likely to be used within a large enterprise network?",
+        options: ["OSPF", "RIP only", "BGP only", "ARP"],
+        answer: 0,
+        explanation: "OSPF is an open-standard link-state Interior Gateway Protocol built for fast convergence and hierarchical scalability across large enterprise networks."
+      }
+    ];
+
+    const letters = ["A", "B", "C", "D"];
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userResults = [];
+
+    const progressLabel = document.getElementById("progress-label");
+    const liveScore = document.getElementById("live-score");
+    const progressFill = document.getElementById("progress-fill");
+    const questionNumber = document.getElementById("question-number");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackText = document.getElementById("feedback-text");
+    const nextBtn = document.getElementById("next-btn");
+    const quizCard = document.getElementById("quiz-card");
+    const progressWrap = document.getElementById("progress-wrap");
+    const summaryScreen = document.getElementById("summary-screen");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function startQuiz() {
+      shuffledQuestions = shuffleArray(quizBank);
+      currentIndex = 0;
+      score = 0;
+      userResults = [];
+
+      summaryScreen.style.display = "none";
+      quizCard.style.display = "block";
+      progressWrap.style.display = "block";
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = shuffledQuestions[currentIndex];
+      const total = shuffledQuestions.length;
+
+      progressLabel.textContent = `Question ${currentIndex + 1} of ${total}`;
+      liveScore.textContent = `Score: ${score} / ${currentIndex}`;
+      progressFill.style.width = `${(currentIndex / total) * 100}%`;
+
+      questionNumber.textContent = `Question ${currentIndex + 1} of ${total}`;
+      questionText.textContent = item.q;
+
+      feedbackBox.className = "feedback-box";
+      feedbackBox.style.display = "none";
+      nextBtn.style.display = "none";
+      nextBtn.textContent = currentIndex === total - 1 ? "View Final Score →" : "Next Question →";
+
+      optionsList.innerHTML = "";
+      item.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.innerHTML = `<span class="option-letter">${letters[idx]}</span><span>${optText}</span>`;
+        btn.addEventListener("click", () => handleAnswer(idx));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    function handleAnswer(selectedIndex) {
+      const item = shuffledQuestions[currentIndex];
+      const isCorrect = selectedIndex === item.answer;
+      const buttons = optionsList.querySelectorAll(".option-btn");
+
+      buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (idx === item.answer) {
+          btn.classList.add("correct");
+        } else if (idx === selectedIndex && !isCorrect) {
+          btn.classList.add("incorrect");
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        feedbackBox.className = "feedback-box show correct";
+        feedbackTitle.textContent = `Correct! (${letters[item.answer]})`;
+      } else {
+        feedbackBox.className = "feedback-box show incorrect";
+        feedbackTitle.textContent = `Incorrect — The correct answer is ${letters[item.answer]}: ${item.options[item.answer]}`;
+      }
+
+      feedbackText.textContent = item.explanation;
+      feedbackBox.style.display = "block";
+
+      userResults.push({
+        question: item.q,
+        options: item.options,
+        selected: selectedIndex,
+        correct: item.answer,
+        isCorrect: isCorrect,
+        explanation: item.explanation
+      });
+
+      liveScore.textContent = `Score: ${score} / ${currentIndex + 1}`;
+      progressFill.style.width = `${((currentIndex + 1) / shuffledQuestions.length) * 100}%`;
+      nextBtn.style.display = "inline-block";
+    }
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showSummary();
+      }
+    });
+
+    function showSummary() {
+      quizCard.style.display = "none";
+      progressWrap.style.display = "none";
+      summaryScreen.style.display = "block";
+
+      const total = shuffledQuestions.length;
+      const percent = Math.round((score / total) * 100);
+      const missedCount = total - score;
+
+      document.getElementById("final-percent").textContent = `${percent}%`;
+      document.getElementById("final-fraction").textContent = `You answered ${score} out of ${total} questions correctly.`;
+
+      const pill = document.getElementById("readiness-pill");
+      if (percent >= 80) {
+        pill.textContent = "Exam Ready (80%+ Target Met)";
+        pill.className = "readiness-pill readiness-pass";
+      } else {
+        pill.textContent = "Keep Practicing (Aim for 80%+ for N10-009)";
+        pill.className = "readiness-pill readiness-study";
+      }
+
+      const filterAll = document.getElementById("filter-all");
+      const filterMissed = document.getElementById("filter-missed");
+      filterAll.textContent = `All Questions (${total})`;
+      filterMissed.textContent = `Missed Only (${missedCount})`;
+      filterAll.classList.add("active");
+      filterMissed.classList.remove("active");
+
+      renderReviewList("all");
+    }
+
+    function renderReviewList(mode) {
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      const filtered = mode === "missed"
+        ? userResults.filter(r => !r.isCorrect)
+        : userResults;
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = `<p style="text-align:center; color: var(--muted); padding: 20px;">Perfect score! You didn't miss any questions.</p>`;
+        return;
+      }
+
+      filtered.forEach((res, i) => {
+        const div = document.createElement("div");
+        div.className = `review-item ${res.isCorrect ? "passed" : "missed"}`;
+        div.innerHTML = `
+          <div class="review-q">${i + 1}. ${res.question}</div>
+          <div class="review-meta">
+            <strong>Your Answer:</strong> ${letters[res.selected]}. ${res.options[res.selected]}
+            ${res.isCorrect ? " ✔" : `  |  <strong>Correct Answer:</strong> ${letters[res.correct]}. ${res.options[res.correct]}`}
+          </div>
+          <div class="review-exp">${res.explanation}</div>
+        `;
+        reviewList.appendChild(div);
+      });
+    }
+
+    document.getElementById("filter-all").addEventListener("click", (e) => {
+      e.target.classList.add("active");
+      document.getElementById("filter-missed").classList.remove("active");
+      renderReviewList("all");
+    });
+
+    document.getElementById("filter-missed").addEventListener("click", (e) => {
+      e.target.classList.add("active");
+      document.getElementById("filter-all").classList.remove("active");
+      renderReviewList("missed");
+    });
+
+    document.getElementById("retake-btn").addEventListener("click", startQuiz);
+
+    startQuiz();
+  </script>
+</body>
+</html>
